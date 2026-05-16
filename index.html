@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafin Aku Ya 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4d7e;
+    --soft: #fff0f5;
+    --deep: #c0185a;
+    --blush: #ffc2d9;
+    --white: #ffffff;
+    --text: #4a2030;
+  }
+
+  *, *::before, *::after {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── BACKGROUND MESH ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, #ffb3ce55 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 70%, #ffd6e855 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, #fff0f5 0%, #ffe4ef 100%);
+    z-index: 0;
+  }
+
+  /* ── FLOATING PETALS ── */
+  .petal {
+    position: fixed;
+    font-size: 18px;
+    opacity: 0;
+    animation: petalFall linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  @keyframes petalFall {
+    0%   { transform: translateY(-8vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── CARD ── */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255,180,210,0.4);
+    border-radius: 32px;
+    padding: 50px 44px 44px;
+    max-width: 420px;
+    width: 92%;
+    text-align: center;
+    box-shadow:
+      0 4px 40px rgba(255,77,126,0.10),
+      0 1px 0 rgba(255,255,255,0.9) inset;
+    animation: cardIn 0.9s cubic-bezier(.23,1.2,.58,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity:0; transform: translateY(40px) scale(0.93); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── CAT ── */
+  .cat-wrap {
+    width: 130px; height: 130px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .cat-wrap img {
+    width: 100%; border-radius: 50%;
+    box-shadow: 0 0 0 6px rgba(255,77,126,0.12), 0 0 0 12px rgba(255,77,126,0.05);
+    animation: floatCat 3s ease-in-out infinite;
+  }
+  @keyframes floatCat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-9px); }
+  }
+  .cat-wrap::after {
+    content: '';
+    display: block;
+    width: 80px; height: 14px;
+    background: radial-gradient(ellipse, rgba(255,77,126,0.18) 0%, transparent 70%);
+    margin: 10px auto 0;
+    animation: shadowPulse 3s ease-in-out infinite;
+  }
+  @keyframes shadowPulse {
+    0%,100% { transform: scaleX(1); opacity:1; }
+    50%      { transform: scaleX(0.7); opacity:0.5; }
+  }
+
+  /* ── TITLE ── */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--pink);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  h1 span {
+    font-style: italic;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 14px 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ffb3ce, transparent);
+  }
+  .divider span { font-size: 16px; }
+
+  /* ── MESSAGE ── */
+  p.msg {
+    font-size: 15px;
+    color: #7a3a55;
+    line-height: 1.85;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  p.msg strong {
+    font-weight: 700;
+    color: var(--pink);
+  }
+
+  /* ── BUTTONS ── */
+  .btns {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.3s cubic-bezier(.34,1.5,.64,1);
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #ff4d7e, #ff85a6);
+    color: white;
+    box-shadow: 0 6px 22px rgba(255,77,126,0.35);
+    transform-origin: center;
+  }
+  #yesBtn:hover {
+    box-shadow: 0 8px 30px rgba(255,77,126,0.5);
+    transform: translateY(-2px) scale(1.03) !important;
+  }
+
+  #noBtn {
+    background: #f0e6ea;
+    color: #b06080;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transform-origin: center;
+  }
+  #noBtn:hover {
+    background: #e8d8de;
+  }
+
+  /* ── HAPPY ENDING ── */
+  #happyScreen {
+    display: none;
+    position: fixed; inset: 0; z-index: 50;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(145deg, #ff4d7e, #ff85a6, #ffb3ce);
+    animation: fadeIn 0.8s ease both;
+    padding: 24px;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .happy-card {
+    background: rgba(255,255,255,0.22);
+    border: 1.5px solid rgba(255,255,255,0.45);
+    border-radius: 32px;
+    padding: 44px 40px;
+    max-width: 400px;
+    width: 92%;
+    backdrop-filter: blur(12px);
+    animation: popIn 0.7s cubic-bezier(.23,1.4,.58,1) 0.3s both;
+  }
+  @keyframes popIn {
+    from { opacity:0; transform: scale(0.75); }
+    to   { opacity:1; transform: scale(1); }
+  }
+
+  .happy-cat {
+    width: 150px;
+    border-radius: 50%;
+    margin-bottom: 22px;
+    box-shadow: 0 0 0 8px rgba(255,255,255,0.25);
+    animation: bounce 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0) rotate(-2deg); }
+    to   { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  .happy-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: white;
+    text-shadow: 0 2px 12px rgba(180,20,60,0.25);
+    margin-bottom: 10px;
+  }
+  .happy-card p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .happy-card .tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.5);
+    color: white;
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── FLOATING HEARTS ── */
+  .heart-float {
+    position: fixed;
+    pointer-events: none;
+    z-index: 40;
+    animation: heartRise linear forwards;
+    font-size: 22px;
+  }
+  @keyframes heartRise {
+    0%   { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity:1; }
+    80%  { opacity: 1; }
+    100% { transform: translateY(-15vh) scale(1.2) rotate(20deg); opacity:0; }
+  }
+
+  /* ── PULSE RING on yes button ── */
+  #yesBtn::before {
+    content: '';
+    position: absolute; inset: -4px;
+    border-radius: 50px;
+    border: 2px solid rgba(255,77,126,0.4);
+    animation: pulseRing 2s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulseRing {
+    0%   { transform: scale(1);   opacity: 0.7; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+
+  
+</style>
+</head>
+<body>
+
+
+<div id="petals"></div>
+
+<div class="card" id="mainCard">
+
+  <div class="cat-wrap">
+    <img src="https://tenor.com/id/view/фог-мурино-заяц-с-часами-устал-я-так-устал-gif-5390083778279836738.gif" alt="Sad Cat">
+  </div>
+
+  <h1>Maafin Aku Ya,<br><span>Naaaaalaaa</span></h1>
+
+  <div class="divider"><span>🌸</span></div>
+
+  <p class="msg">
+    Aku tau aku salah,<br>
+    dan aku <strong>bego banget</strong> udah bikin kamu marah.<br>
+    Maaf ya kemarin aku tiba tiba ilang kemarin ketiduran banget<br>
+    maaf kemarin ninggalin kamu<br><br>
+    Maafin yaa nala aku usahain jadi lebih baik lagi
+  </p>
+
+  <div class="btns">
+    <button class="btn" id="yesBtn" onclick="showHappy()">Dimaafin ❤️</button>
+    <button class="btn" id="noBtn" onclick="pressNo()">Engga 😒</button>
+  </div>
+
+</div>
+
+<!-- HAPPY ENDING -->
+<div id="happyScreen">
+  <div class="happy-card">
+    <img class="happy-cat" src="https://tenor.com/id/view/peach-goma-peach-and-goma-peach-peach-cat-sparkle-gif-11975191960342404712.gif" alt="Happy Cat">
+    <h1>Yeeey! Makasih booocilll naalaa! 🎉</h1>
+    <p>
+      Makasihhhh yaa dah mau maafin<br>
+      Aku usahain terbaik buat kamu deh.<br>
+      Mwhehehehe makasih bestie
+    </p>
+    <div class="tag">💕 Forever Us 💕</div>
+  </div>
+</div>
+
+<script>
+  
+  const petalEls = ['🌸','🌺','🌷','💮','🪷'];
+  const petalContainer = document.getElementById('petals');
+
+  for(let i = 0; i < 18; i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEls[Math.floor(Math.random()*petalEls.length)];
+    p.style.left = (Math.random()*100) + 'vw';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    const dur = 6 + Math.random()*8;
+    p.style.animationDuration = dur + 's';
+    p.style.animationDelay = -(Math.random()*dur) + 's';
+    petalContainer.appendChild(p);
+  }
+
+
+  let noCount = 0;
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn  = document.getElementById('noBtn');
+
+  const noPhrases = [
+    'Engga 😒',
+    'Serius?',
+    'Beneran gak mau?',
+    'Yakin engga?',
+    'Maafinn',
+    'Iya sayang'
+  ];
+
+  function pressNo(){
+    noCount++;
+    const yScale = 1 + noCount * 0.22;
+    const nScale = Math.max(0.55, 1 - noCount * 0.12);
+
+    yesBtn.style.transform = `scale(${yScale})`;
+    noBtn.style.transform  = `scale(${nScale})`;
+    noBtn.style.opacity    = Math.max(0.35, 1 - noCount * 0.12);
+
+    const phrase = noPhrases[Math.min(noCount, noPhrases.length - 1)];
+    noBtn.textContent = phrase;
+
+    if(noCount >= noPhrases.length - 1){
+      noBtn.style.pointerEvents = 'none';
+      setTimeout(showHappy, 900);
+    }
+  }
+
+
+  function showHappy(){
+    document.getElementById('mainCard').style.display = 'none';
+    const hs = document.getElementById('happyScreen');
+    hs.style.display = 'flex';
+    startHearts();
+  }
+
+  function startHearts(){
+    const emojis = ['❤️','🧡','💛','💚','💙','💜','🩷','🫶'];
+    setInterval(()=>{
+      const h = document.createElement('div');
+      h.className = 'heart-float';
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left = (5 + Math.random()*90) + 'vw';
+      h.style.fontSize = (18 + Math.random()*24) + 'px';
+      const dur = 3 + Math.random()*3;
+      h.style.animationDuration = dur + 's';
+      document.body.appendChild(h);
+      setTimeout(()=> h.remove(), dur*1000 + 200);
+    }, 200);
+  }
+</script>
+</body>
+</html>
